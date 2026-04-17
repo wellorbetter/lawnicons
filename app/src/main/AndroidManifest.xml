@@ -153,6 +153,10 @@
         </provider>
     </application>
     <queries>
+        <!-- Lawnchair Apply Icons -->
+        <intent>
+            <action android:name="app.lawnchair.APPLY_ICONS" />
+        </intent>
         <!-- Browser -->
         <intent>
             <action android:name="android.intent.action.VIEW" />

@@ -147,4 +147,8 @@
     <string name="new_icons_in_version">New icons in v%1$s</string>
     <!-- Label for the new icons section, with %1$s as the count of new icons -->
     <string name="new_icons">New icons (%1$s)</string>
+
+    <!-- Apply icon pack to Lawnchair -->
+    <string name="apply_to_lawnchair">Apply to Lawnchair</string>
+    <string name="lawnchair_not_installed">Lawnchair is not installed</string>
 </resources>

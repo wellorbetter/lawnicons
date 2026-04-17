@@ -1,5 +1,8 @@
 package app.lawnchair.lawnicons.ui.components.home
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -28,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.lawnchair.lawnicons.R
 import app.lawnchair.lawnicons.ui.theme.icon.About
+import app.lawnchair.lawnicons.ui.theme.icon.ApplyIcons
 import app.lawnchair.lawnicons.ui.theme.icon.Discord
 import app.lawnchair.lawnicons.ui.theme.icon.Github
 import app.lawnchair.lawnicons.ui.theme.icon.IconRequest
@@ -133,6 +137,34 @@ fun BoxScope.HomeBottomToolbar(
                     Icon(
                         imageVector = LawnIcons.IconRequest,
                         contentDescription = stringResource(id = R.string.request_icons),
+                        modifier = Modifier.requiredSize(24.dp),
+                    )
+                }
+            }
+
+            SimpleTooltipBox(
+                label = stringResource(id = R.string.apply_to_lawnchair),
+            ) {
+                IconButton(
+                    onClick = {
+                        val intent = Intent("app.lawnchair.APPLY_ICONS").apply {
+                            putExtra("packageName", context.packageName)
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                        try {
+                            context.startActivity(intent)
+                        } catch (_: ActivityNotFoundException) {
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.lawnchair_not_installed),
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
+                    },
+                ) {
+                    Icon(
+                        imageVector = LawnIcons.ApplyIcons,
+                        contentDescription = stringResource(id = R.string.apply_to_lawnchair),
                         modifier = Modifier.requiredSize(24.dp),
                     )
                 }
